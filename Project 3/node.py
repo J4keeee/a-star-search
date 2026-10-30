@@ -1,3 +1,26 @@
-class node:
+class Node:
     __city = None
-    __edge = None
+    __roads = None
+
+    def __init__(self, city="", roads=[]):
+        self.setCity(city)
+        self.setRoads(roads)
+
+    # HELPERS
+    def addRoad(self, road):
+        roads = self.getRoads
+        roads.append(road)
+        self.setRoads(roads)
+
+    # GETTERS AND SETTERS
+    def getCity(self):
+        return self.__city
+
+    def getRoads(self):
+        return self.__roads
+
+    def setCity(self, city):
+        self.__city = city
+
+    def setRoads(self, roads):
+        self.__roads = roads
