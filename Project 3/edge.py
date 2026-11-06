@@ -1,4 +1,10 @@
 class Edge:
+    """
+    Represent roads that connect cities, and use travel time and/or distance to calc a cost for A*
+    - Does an edge know it's parents?
+    - Map parents as tuple (x, y)
+    - or as __src, __dest
+    """
     __road_name = None
     __distance = None
     __travel_time = None
