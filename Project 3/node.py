@@ -1,4 +1,9 @@
+
 class Node:
+    """
+    Representation of cities and all roads connecting to the city
+    - What data does cities need access to?
+    """
     __city = None
     __roads = None
 
