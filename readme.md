@@ -7,30 +7,30 @@
 
 ## [North Dakota](https://www.northdakota-demographics.com/cities_by_population)
 
-|  #  |    CITY     | POPULATION |
-| :-: | :---------: | :--------: |
-|  1  |    Fargo    |  131,627   |
-|  2  |  Bismarck   |   75,556   |
-|  3  | Grand Forks |   59,042   |
-|  4  |    Minot    |   47,791   |
-|  5  | West Fargo  |   40,094   |
-|  6  |  Williston  |   28,056   |
-|  7  |  Dickinson  |   25,357   |
-|  8  |   Mandan    |   24,522   |
-|  9  |  Jamestown  |   15,787   |
-| 10  |  Wahpeton   |   8,010    |
+|  #  |    CITY     | POPULATION |       LAT & LONG       |
+| :-: | :---------: | :--------: | :--------------------: |
+|  1  |    Fargo    |  131,627   | 46.877186, -96.789803  |
+|  2  |  Bismarck   |   75,556   | 46.808327, -100.783737 |
+|  3  | Grand Forks |   59,042   | 47.925709, -97.036072  |
+|  4  |    Minot    |   47,791   | 48.232967, -101.292290 |
+|  5  | West Fargo  |   40,094   | 46.872768, -96.904007  |
+|  6  |  Williston  |   28,056   | 48.146545, -103.621814 |
+|  7  |  Dickinson  |   25,357   | 46.879882, -102.786483 |
+|  8  |   Mandan    |   24,522   | 46.827484, -100.893104 |
+|  9  |  Jamestown  |   15,787   | 46.908435, -98.705482  |
+| 10  |  Wahpeton   |   8,010    | 46.286598, -96.605377  |
 
 ## [South Dakota](https://www.southdakota-demographics.com/cities_by_population)
 
-|  #  |    CITY     | POPULATION |
-| :-: | :---------: | :--------: |
-|  1  | Sioux Falls |  201,469   |
-|  2  | Rapid City  |   77,946   |
-|  3  |  Aberdeen   |   28,189   |
-|  4  |  Brookings  |   23,984   |
-|  5  |  Watertown  |   23,044   |
-|  6  |  Mitchell   |   15,649   |
-|  7  |   Yankton   |   15,540   |
-|  8  |    Huron    |   14,385   |
-|  9  |   Pierre    |   13,948   |
-| 10  |  Spearfish  |   12,930   |
+|  #  |    CITY     | POPULATION |       LAT & LONG       |
+| :-: | :---------: | :--------: | :--------------------: |
+|  1  | Sioux Falls |  201,469   | 43.547600, -96.729362  |
+|  2  | Rapid City  |   77,946   | 44.084419, -103.233993 |
+|  3  |  Aberdeen   |   28,189   | 45.463333, -98.486595  |
+|  4  |  Brookings  |   23,984   |  44.311461, -96.79844  |
+|  5  |  Watertown  |   23,044   | 44.899211, -97.115289  |
+|  6  |  Mitchell   |   15,649   |  43.70953, -98.025379  |
+|  7  |   Yankton   |   15,540   | 42.871293, -97.396701  |
+|  8  |    Huron    |   14,385   |  44.36308, -98.214388  |
+|  9  |   Pierre    |   13,948   | 44.368364, -100.351136 |
+| 10  |  Spearfish  |   12,930   | 44.489389, -103.860963 |
