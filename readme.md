@@ -34,3 +34,9 @@
 |  8  |    Huron    |   14,385   |  44.36308, -98.214388  |
 |  9  |   Pierre    |   13,948   | 44.368364, -100.351136 |
 | 10  |  Spearfish  |   12,930   | 44.489389, -103.860963 |
+
+### TODO:
+- Get Lat and Long coordinates
+- Make csv of city data
+    - rank, state, name, pop, lat, long
+- Get street data
