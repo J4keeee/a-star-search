@@ -11,6 +11,8 @@ class Node:
 
     def __init__(self, city="", lat=-1, long=-1, roads=[]):
         self.setCity(city)
+        self.setLattitude(lat)
+        self.setLongitude(long)
         self.setRoads(roads)
 
     # HELPERS
