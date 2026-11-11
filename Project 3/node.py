@@ -4,12 +4,14 @@ class Node:
     Representation of cities and all roads connecting to the city
     - What data does cities need access to?
     """
+    __state = None
     __city = None
     __lat = None
     __long = None
     __roads = None
 
-    def __init__(self, city="", lat=-1, long=-1, roads=[]):
+    def __init__(self, state="", city="", lat=-1, long=-1, roads=[]):
+        self.setState(state)
         self.setCity(city)
         self.setLattitude(lat)
         self.setLongitude(long)
@@ -22,6 +24,9 @@ class Node:
         self.setRoads(roads)
 
     # GETTERS AND SETTERS
+    def getState(self):
+        return self.__state
+
     def getCity(self):
         return self.__city
 
@@ -34,6 +39,9 @@ class Node:
     def getRoads(self):
         return self.__roads
 
+    def setState(self, state):
+        self.__state = state
+
     def setCity(self, city):
         self.__city = city
 
@@ -45,3 +53,7 @@ class Node:
 
     def setRoads(self, roads):
         self.__roads = roads
+
+    def __str__(self):
+        return f"State: {self.getState()}, City: {self.getCity()}, Coordinates (Lat,Long): {str(self.getLattitde)},{str(self.getLongitude)}"
+        
