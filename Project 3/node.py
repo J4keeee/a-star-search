@@ -10,7 +10,7 @@ class Node:
     __long = None
     __roads = None
 
-    def __init__(self, state="", city="", lat=-1, long=-1, roads=[]):
+    def __init__(self, state="", city="", lat=-1.0, long=-1.0, roads=[]):
         self.setState(state)
         self.setCity(city)
         self.setLattitude(lat)
@@ -55,5 +55,13 @@ class Node:
         self.__roads = roads
 
     def __str__(self):
-        return f"State: {self.getState()}, City: {self.getCity()}, Coordinates (Lat,Long): {str(self.getLattitde)},{str(self.getLongitude)}"
+        output = f"""
+                    -----------------------------------------------
+                    State: {self.getState()} 
+                    City: {self.getCity()} 
+                    Coordinates (Lat,Long): ({self.getLattitde()},{self.getLongitude()})
+                    -----------------------------------------------
+                """
+
+        return output
         

@@ -43,3 +43,14 @@ class Edge:
     def setTravelTime(self, travel_time):
         # This will need to be calculated somehow???
         self.__travel_time = travel_time
+
+    def __str__(self):
+        output = f"""
+                    --------------------------------
+                    Road: {self.getRoadName()}
+                    Parents: {self.getParents()}
+                    Distance: {self.getDistance()} miles
+                    -------------------------------- 
+                """
+
+        return output
