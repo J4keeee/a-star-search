@@ -8,19 +8,22 @@ class Edge:
     - or as __src, __dest
     """
     __road_name = None
+    __parents = None
     __distance = None
     __travel_time = None
-    __parents = None
 
-    def __init__(self, road_name="", distance=-1, travel_time=-1, parents=(Node,Node)):
+    def __init__(self, road_name="", parents=(Node,Node), distance=-1, travel_time=-1):
         self.setRoadName(road_name)
+        self.setParents(parents)
         self.setDistance(distance)
         self.setTravelTime(travel_time)
-        self.setParents(parents)
 
     # GETTERS AND SETTERS
     def getRoadName(self):
         return self.__road_name
+
+    def getParents(self):
+        return self.__parents
 
     def getDistance(self):
         return self.__distance
@@ -28,18 +31,15 @@ class Edge:
     def getTravelTime(self):
         return self.__travel_time
 
-    def getParents(self):
-        return self.__parents
-
     def setRoadName(self, road_name):
         self.__road_name = road_name
+
+    def setParents(self, parents):
+        self.__parents = parents
 
     def setDistance(self, distance):
         self.__distance = distance
 
     def setTravelTime(self, travel_time):
-        # This will need to be calculated somehow
+        # This will need to be calculated somehow???
         self.__travel_time = travel_time
-
-    def setParents(self, parents):
-        self.__parents = parents
