@@ -36,7 +36,4 @@
 | 10  |  Spearfish  |   12,930   | 44.489389, -103.860963 |
 
 ### TODO:
-- Get Lat and Long coordinates
-- Make csv of city data
-    - rank, state, name, pop, lat, long
 - Get street data
