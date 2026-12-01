@@ -9,6 +9,9 @@ class Node:
     __lat = None
     __long = None
     __roads = None
+    __heuristic = None
+    __g = None
+    __f = None
 
     def __init__(self, state="", city="", lat=-1.0, long=-1.0, roads=None):
         self.setState(state)
@@ -37,6 +40,15 @@ class Node:
     def getRoads(self):
         return self.__roads
 
+    def getHeuristic(self):
+        return self.__heuristic
+
+    def getG(self):
+        return self.__g
+
+    def getF(self):
+        return self.__f
+
     def setState(self, state):
         self.__state = state
 
@@ -51,6 +63,15 @@ class Node:
 
     def setRoads(self, roads):
         self.__roads = roads
+
+    def setHeuristic(self, heuristic):
+        self.__heuristic = heuristic
+
+    def setG(self, g):
+        self.__g = g
+
+    def setF(self, f):
+        self.__f = f
 
     def __str__(self):
         output = f"""

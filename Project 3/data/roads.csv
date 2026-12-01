@@ -1,50 +1,50 @@
-road,city_1,city_2,miles
-I-29,Sioux Falls,Brookings,58.1
-I-90,Sioux Falls,Mitchell,73.6
-I-29,Sioux Falls,Vermillion,62.5
-I-90,Rapid City,Midland,128
-SD-34,Rapid City,Pierre,191
-I-90,Rapid City,Spearfish,48.1
-US-212,Aberdeen,Spearfish,326
-SD-20,Aberdeen,Pierre,161
-HWY 281,Aberdeen,Huron,91.1
-SD-20,Aberdeen,Watertown,95.3
-I-29,Brookings,Watertown,50.8
-US-14,Brookings,Huron,74.5
-SD-34,Brookings,Mitchell,105
-SD-28,Watertown,Huron,91.1
-I-90,Mitchell,Midland,175
-SD-34,Mitchell,Pierre,152
-SD-37,Mitchell,Huron,52.4
-SD-37,Mitchell,Yankton,83.2
-OyateTrl,Yankton,Vermillion,26.2
-US-14,Huron,Pierre,116
-US-14,Pierre,Midland,60.7
-SD-34,Pierre,Spearfish,193
-US-85,Williston,Dickinson,131
-US-2,Williston,Minot,126
-ND-22,Dickinson,Reeder,58.5
-US-83,Dickinson,Minot,171
-I-94,Dickinson,Bismarck,97.4
-ND-21,Reeder,Bismarck,154
-US-12,Reeder,Fort Yates,136
-US-83,Minot,Bismarck,111
-US-52,Minot,Jamestown,170
-US-2,Minot,Grand Forks,210
-I-94,Bismarck,Jamestown,102
-HWY 6,Bismarck,Fort Yates,70.9
-I-94,Jamestown,Fargo,96.2
-ND-200,Jamestown,Grand Forks,153
-I-29,Grand Forks,Fargo,79.9
-SD-10,Fort Yates,Wahpeton,289
-I-29,Fargo,Wahpeton,56.9
-CanAm HWY,Williston,Bowman,169
-US-12,Reeder,Bowman,23.9
-US-212,Fort Yates,Spearfish,250
-US-12,Fort Yates,Aberdeen,157
-SD-20,Fort Yates,Watertown,246
-State RTE 13,Wahpeton,Aberdeen,148
-I-29,Wahpeton,Watertown,111
-Theodore Roosevelt Expy,Bowman,Spearfish,129
-US-12,Bowman,Aberdeen,263
+road,city_1,city_2,minutes,miles
+I-29,Sioux Falls,Brookings,55,57.2
+I-90,Sioux Falls,Mitchell,67,72.7
+I-29,Sioux Falls,Vermillion,1,62.5
+I-90,Rapid City,Midland,109,128
+SD-34,Rapid City,Pierre,182,191
+I-90,Rapid City,Spearfish,44,48.1
+US-212,Aberdeen,Spearfish,321,326
+US-83,Aberdeen,Pierre,160,161
+HWY 281,Aberdeen,Huron,94,91.1
+SD-20,Aberdeen,Watertown,104,101
+I-29,Brookings,Watertown,51,50.8
+US-14,Brookings,Huron,77,74.5
+SD-34,Brookings,Mitchell,105,105
+SD-28,Watertown,Huron,91,91.1
+I-90,Mitchell,Midland,147,175
+SD-34,Mitchell,Pierre,149,152
+SD-37,Mitchell,Huron,53,52.4
+SD-37,Mitchell,Yankton,88,83.2
+OyateTrl,Yankton,Vermillion,29,26.2
+US-14,Huron,Pierre,118,116
+US-14,Pierre,Midland,60,60.7
+SD-34,Pierre,Spearfish,184,193
+US-85,Williston,Dickinson,134,131
+US-2,Williston,Minot,126,126
+ND-22,Dickinson,Reeder,59,58.5
+US-83,Dickinson,Minot,175,171
+I-94,Dickinson,Bismarck,145,97.4
+ND-21,Reeder,Bismarck,156,155
+US-12,Reeder,Fort Yates,133,136
+US-83,Minot,Bismarck,111,111
+US-52,Minot,Jamestown,166,170
+US-2,Minot,Grand Forks,197,210
+I-94,Bismarck,Jamestown,99,102
+HWY 6,Bismarck,Fort Yates,85,78.5
+I-94,Jamestown,Fargo,87,96.2
+ND-20,Jamestown,Grand Forks,157,153
+I-29,Grand Forks,Fargo,74,81.4
+SD-10,Fort Yates,Wahpeton,286,289
+I-29,Fargo,Wahpeton,55,56.9
+CanAm HWY,Williston,Bowman,170,169
+US-12,Reeder,Bowman,25,23.9
+US-212,Fort Yates,Spearfish,251,250
+US-12,Fort Yates,Aberdeen,159,157
+SD-20,Fort Yates,Watertown,246,246
+State RTE 13,Wahpeton,Aberdeen,148,148
+I-29,Wahpeton,Watertown,98,111
+Theodore Roosevelt Expy,Bowman,Spearfish,129,129
+US-12,Bowman,Aberdeen,258,263
 
