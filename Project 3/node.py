@@ -10,18 +10,16 @@ class Node:
     __long = None
     __roads = None
 
-    def __init__(self, state="", city="", lat=-1.0, long=-1.0, roads=[]):
+    def __init__(self, state="", city="", lat=-1.0, long=-1.0, roads=None):
         self.setState(state)
         self.setCity(city)
         self.setLattitude(lat)
         self.setLongitude(long)
-        self.setRoads(roads)
+        self.setRoads(roads if roads is not None else [])
 
     # HELPERS
     def addRoad(self, road):
-        roads = self.getRoads
-        roads.append(road)
-        self.setRoads(roads)
+        self.getRoads().append(road)
 
     # GETTERS AND SETTERS
     def getState(self):
@@ -30,7 +28,7 @@ class Node:
     def getCity(self):
         return self.__city
 
-    def getLattitde(self):
+    def getLattitude(self):
         return self.__lat
 
     def getLongitude(self):
@@ -59,7 +57,7 @@ class Node:
                     -----------------------------------------------
                     State: {self.getState()} 
                     City: {self.getCity()} 
-                    Coordinates (Lat,Long): ({self.getLattitde()},{self.getLongitude()})
+                    Coordinates (Lat,Long): ({self.getLattitude()},{self.getLongitude()})
                     -----------------------------------------------
                 """
 

@@ -8,22 +8,34 @@ class Edge:
     - or as __src, __dest
     """
     __road_name = None
-    __parents = None
+    __src = None
+    __dest = None
     __distance = None
     __travel_time = None
 
-    def __init__(self, road_name="", parents=(Node,Node), distance=-1, travel_time=-1):
+    def __init__(self, road_name, src, dest, distance, travel_time=None):
         self.setRoadName(road_name)
-        self.setParents(parents)
+        self.setSource(src)
+        self.setDestination(dest)
         self.setDistance(distance)
         self.setTravelTime(travel_time)
+
+    # HELPERS
+    def findOtherEnd(self, node):
+        if node is self.getSource():
+            return self.getDestination()
+        if node is self.getDestination():
+            return self.getSource()
 
     # GETTERS AND SETTERS
     def getRoadName(self):
         return self.__road_name
 
-    def getParents(self):
-        return self.__parents
+    def getSource(self):
+        return self.__src
+
+    def getDestination(self):
+        return self.__dest
 
     def getDistance(self):
         return self.__distance
@@ -34,8 +46,11 @@ class Edge:
     def setRoadName(self, road_name):
         self.__road_name = road_name
 
-    def setParents(self, parents):
-        self.__parents = parents
+    def setSource(self, src):
+        self.__src = src
+
+    def setDestination(self, dest):
+        self.__dest = dest
 
     def setDistance(self, distance):
         self.__distance = distance
@@ -48,7 +63,8 @@ class Edge:
         output = f"""
                     --------------------------------
                     Road: {self.getRoadName()}
-                    Parents: {self.getParents()}
+                    From: {self.getSource().getCity()}
+                    To: {self.getDestination().getCity()}
                     Distance: {self.getDistance()} miles
                     -------------------------------- 
                 """

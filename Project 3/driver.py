@@ -5,38 +5,41 @@ from node import Node
 from graph import Graph
 
 def main():
-    # Build the roads
-    roads_list = []
-    with open("Project 3/data/roads.csv", "r") as f:
-        roads = csv.DictReader(f)
-        for road in roads:
-            # Build a temp edge and append to list
-            road_name = road.get("road")
-            parents = (road.get("city_1"), road.get("city_2"))
-            distance = road.get("miles")
-            e1 = Edge(road_name=road_name, parents=parents, distance=distance)
-
-            roads_list.append(e1)
+    graph = Graph()
 
     # Build the cities
-    cities_list = []
     with open("Project 3/data/cities.csv", "r") as f:
         cities = csv.DictReader(f)
         for city in cities:
-            # Build a temp node and append to list
+            # Build a temp node and append to the graph
             state = city.get("state")
             city_name = city.get("city")
-            lat = city.get("lat")
-            long = city.get("long")
+            lat = float(city.get("lat"))
+            long = float(city.get("long"))
             n1 = Node(state=state, city=city_name, lat=lat, long=long)
 
-            cities_list.append(n1)
+            graph.addCity(n1)
 
-    for i in range(len(roads_list)):
-        print(roads_list[i])
+    # Build the roads
+    with open("Project 3/data/roads.csv", "r") as f:
+        roads = csv.DictReader(f)
+        for road in roads:
+            # Build a temp edge and append to the graph
+            road_name = road.get("road")
+            city_1 = road.get("city_1")
+            city_2 = road.get("city_2")
+            distance = float(road.get("miles"))
 
-    for i in range(len(cities_list)):
-        print(cities_list[i])
+            src = graph.findCity(city_1)
+            dest = graph.findCity(city_2)
+            if src is None or dest is None:
+                print(f"Warning: skipping {road_name} ({city_1!r} - {city_2!r}), city not found")
+                continue
+            e1 = Edge(road_name=road_name, src=src, dest=dest, distance=distance)
+
+            graph.addRoad(e1)
+
+    print(graph)
 
 if __name__ == "__main__":
     main()
