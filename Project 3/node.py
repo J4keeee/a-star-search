@@ -13,17 +13,25 @@ class Node:
     __heuristic = None
     __g = None
     __f = None
+    __parent = None
 
-    def __init__(self, state="", city="", lat=-1.0, long=-1.0, roads=None):
+    def __init__(self, state="", city="", lat=-1.0, long=-1.0, roads=None, parent=None):
         self.setState(state)
         self.setCity(city)
         self.setLattitude(lat)
         self.setLongitude(long)
         self.setRoads(roads if roads is not None else [])
+        self.setParent(parent)
 
     # HELPERS
     def addRoad(self, road):
         self.getRoads().append(road)
+
+    def getConnectingRoad(self, otherNode):
+        for road in self.getRoads():
+            for neighborRoad in otherNode.getRoads():
+                if road.getRoadName() == neighborRoad.getRoadName():
+                    return road
 
     def calculateHeuristic(self, dest_lat, dest_long):
         latitude_distance = (dest_lat - self.getLattitude()) * math.pi / 180.0
@@ -33,7 +41,7 @@ class Node:
         second_latitude = self.getLattitude() * math.pi / 180.0
 
         half_versine = pow(math.sin(latitude_distance / 2), 2) + pow(math.sin(longitude_distance / 2), 2) * math.cos(first_latitude) * math.cos(second_latitude)
-        radius = 6371
+        radius = 3959
         angle = 2 * math.asin(math.sqrt(half_versine))
         self.setHeuristic(radius * angle)
 
@@ -62,6 +70,9 @@ class Node:
     def getF(self):
         return self.__f
 
+    def getParent(self):
+        return self.__parent
+
     def setState(self, state):
         self.__state = state
 
@@ -85,6 +96,9 @@ class Node:
 
     def setF(self, f):
         self.__f = f
+
+    def setParent(self, parent):
+        self.__parent = parent
 
     def __str__(self):
         output = f"""
