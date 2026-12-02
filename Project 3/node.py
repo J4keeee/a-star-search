@@ -1,3 +1,4 @@
+import math
 
 class Node:
     """
@@ -23,6 +24,18 @@ class Node:
     # HELPERS
     def addRoad(self, road):
         self.getRoads().append(road)
+
+    def calculateHeuristic(self, dest_lat, dest_long):
+        latitude_distance = (dest_lat - self.getLattitude()) * math.pi / 180.0
+        longitude_distance = (dest_long - self.getLongitude()) * math.pi / 180.0
+
+        first_latitude = dest_lat * math.pi / 180.0
+        second_latitude = self.getLattitude() * math.pi / 180.0
+
+        half_versine = pow(math.sin(latitude_distance / 2), 2) + pow(math.sin(longitude_distance / 2), 2) * math.cos(first_latitude) * math.cos(second_latitude)
+        radius = 6371
+        angle = 2 * math.asin(math.sqrt(half_versine))
+        self.setHeuristic(radius * angle)
 
     # GETTERS AND SETTERS
     def getState(self):

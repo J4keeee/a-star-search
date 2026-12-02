@@ -3,12 +3,14 @@ import csv
 from edge import Edge
 from node import Node
 from graph import Graph
+import os
+import math
 
 def main():
     graph = Graph()
 
     # Build the cities
-    with open("Project 3/data/cities.csv", "r") as f:
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"data/cities.csv"), "r") as f:
         cities = csv.DictReader(f)
         for city in cities:
             # Build a temp node and append to the graph
@@ -21,7 +23,7 @@ def main():
             graph.addCity(n1)
 
     # Build the roads
-    with open("Project 3/data/roads.csv", "r") as f:
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"data/roads.csv"), "r") as f:
         roads = csv.DictReader(f)
         for road in roads:
             # Build a temp edge and append to the graph
@@ -40,7 +42,34 @@ def main():
 
             graph.addRoad(e1)
 
+    a_star_search(graph, "Midland", "Yankton")
+
+def a_star_search(graph, root, destination):
+    root_node = graph.findCity(root)
+    destination_node = graph.findCity(destination)
+
+    print(f"The root node is {root_node}")
+
+    populate_graph(graph, root_node, destination_node)
     print(graph)
+
+    current_node = root
+
+
+
+
+def populate_graph(graph:Graph, root: Node, destination: Node):
+    for city in graph.getCities().values():
+        if city is not root:
+            city.setG(math.inf)
+        else:
+            city.setG(0)
+
+        city.calculateHeuristic(destination.getLattitude(), destination.getLongitude())
+        city.setF(city.getHeuristic() + city.getG())
+
+
+
 
 if __name__ == "__main__":
     main()
