@@ -55,8 +55,9 @@ class Edge:
     def setDistance(self, distance):
         self.__distance = distance
 
+    # Potential to convert this to something like # Hours, # Minutes
+    # Currently based on the csv datam travel time is based in minutes
     def setTravelTime(self, travel_time):
-        # This will need to be calculated somehow???
         self.__travel_time = travel_time
 
     def __str__(self):

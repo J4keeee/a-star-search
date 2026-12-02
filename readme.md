@@ -1,6 +1,6 @@
 # A* (A Star) search
 - North and South Dakota
-- 10 cities each
+- At least 10 cities each
 - Roads between them
 - Find a route with time and distance for given cities
 ---
@@ -13,12 +13,13 @@
 |  2  |  Bismarck   |   75,556   | 46.808327, -100.783737 |
 |  3  | Grand Forks |   59,042   | 47.925709, -97.036072  |
 |  4  |    Minot    |   47,791   | 48.232967, -101.292290 |
-|  5  | West Fargo  |   40,094   | 46.872768, -96.904007  |
 |  6  |  Williston  |   28,056   | 48.146545, -103.621814 |
 |  7  |  Dickinson  |   25,357   | 46.879882, -102.786483 |
-|  8  |   Mandan    |   24,522   | 46.827484, -100.893104 |
 |  9  |  Jamestown  |   15,787   | 46.908435, -98.705482  |
 | 10  |  Wahpeton   |   8,010    | 46.286598, -96.605377  |
+| 37  |   Bowman    |   1,499    | 46.183061, -103.394906 |
+| 215 |   Reeder    |    125     | 46.105839, -102.945442 |
+| 230 | Fort Yates  |    107     | 46.086941, -100.630127 |
 
 ## [South Dakota](https://www.southdakota-demographics.com/cities_by_population)
 
@@ -37,5 +38,14 @@
 | 12  | Vermillion  |   11,878   | 42.780113, -96.932052  |
 | 274 |   Midland   |    135     | 44.070533, -101.154579 |
 
-### TODO:
-- Get street data
+### TODO
+- Implementing heuristic function
+- Implement a* star alogrithm
+    - Adding a populator, to populate h, f, and g with needed values
+- Mode to switch f value between distance and travel
+- Build the interface
+
+### References
+- City Data - [North Dakota](https://www.southdakota-demographics.com/cities_by_population), [South Dakota](https://www.northdakota-demographicscom/cities_by_population)
+- Coordinates - [GPS Coordinates](https://www.gps-coordinates.net/)
+- Roads and Travel Times - [Google Maps](https://www.google.com/maps)

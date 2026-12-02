@@ -67,6 +67,6 @@ class Graph:
                 output += "\t(no roads)\n"
             for road in city.getRoads():
                 other = road.findOtherEnd(city)
-                output += f"\t-> {other.getCity()}, {other.getState()} via {road.getRoadName()} ({road.getDistance()} mi)\n"
+                output += f"\t-> {other.getCity()}, {other.getState()} via {road.getRoadName()} ({road.getDistance()} mi - {road.getTravelTime()} min)\n"
 
         return output
