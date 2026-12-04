@@ -13,6 +13,7 @@ I-29,Brookings,Watertown,51,50.8
 US-14,Brookings,Huron,77,74.5
 SD-34,Brookings,Mitchell,105,105
 SD-28,Watertown,Huron,91,91.1
+SD-25,Watertown,Mitchell,126,127
 I-90,Mitchell,Midland,147,175
 SD-34,Mitchell,Pierre,149,152
 SD-37,Mitchell,Huron,53,52.4
@@ -31,13 +32,15 @@ US-12,Reeder,Fort Yates,133,136
 US-83,Minot,Bismarck,111,111
 US-52,Minot,Jamestown,166,170
 US-2,Minot,Grand Forks,197,210
-I-94,Bismarck,Jamestown,99,102
+I-94,Bismarck,Jamestown,91,102
 HWY 6,Bismarck,Fort Yates,85,78.5
 I-94,Jamestown,Fargo,87,96.2
 ND-20,Jamestown,Grand Forks,157,153
+HWY 281,Jamestown,Aberdeen,105,103
 I-29,Grand Forks,Fargo,74,81.4
 SD-10,Fort Yates,Wahpeton,286,289
-I-29,Fargo,Wahpeton,55,56.9
+I-29,Fargo,Wahpeton,56,47.4
+I-29,Fargo,Watertown,125,145
 CanAm HWY,Williston,Bowman,170,169
 US-12,Reeder,Bowman,25,23.9
 US-212,Fort Yates,Spearfish,251,250

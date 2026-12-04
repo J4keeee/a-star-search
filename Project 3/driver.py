@@ -1,10 +1,11 @@
-import os
 import csv
-import math
+import heapq
 
 from edge import Edge
 from node import Node
 from graph import Graph
+import os
+import math
 
 def main():
     graph = Graph()
@@ -42,17 +43,25 @@ def main():
 
             graph.addRoad(e1)
 
-    path = a_star_search(graph, "Minot", "Vermillion", "time")
-    print(f"The path is {path}")
+    path = a_star_search(graph, "Jamestown", "Brookings")
 
-    print(f"For each city, the heuristic, g values, and f values...")
-    for city in graph.getCities().values():
-        print("-----------------------------------------------")
-        print(f"Current city is {city.getCity()}")
-        print(f"The g value of {city.getCity()} is {city.getG()}")
-        print(f"The heuristic of {city.getCity()} is {city.getHeuristic()}")
-        print(f"The f value of {city.getCity()} is {city.getF()}")
-        print("------------------------------------------------\n")
+    print("*******************************************")
+    print("Printing Correct path...")
+    travel_time = 0
+    travel_distance = 0
+    for i in range(len(path)):
+        if path[i] != path[-1]:
+            connecting_road = path[i].getConnectingRoad(path[i+1])
+            road_distance = connecting_road.getDistance()
+            travel_distance += road_distance
+            road_time = connecting_road.getTravelTime()
+            travel_time += road_time
+            print(f"Take {connecting_road.getRoadName()} from {path[i].getCity()} to {path[i+1].getCity()} -> Distance:{road_distance}, Time: {road_time}")
+
+        else:
+            print(f"Travel stats - Time taken: {round(travel_time/60, 2)} hrs, Distance Traveled: {travel_distance}")
+    print("*******************************************")
+
 
 def a_star_search(graph, root, destination, criteria="time"):
     root_node = graph.findCity(root)
@@ -90,6 +99,7 @@ def a_star_search(graph, root, destination, criteria="time"):
 
     return path
 
+
 def populate_graph(graph:Graph, root: Node, destination: Node):
     for city in graph.getCities().values():
         if city != root:
@@ -99,6 +109,7 @@ def populate_graph(graph:Graph, root: Node, destination: Node):
 
         city.calculateHeuristic(destination.getLattitude(), destination.getLongitude())
         city.setF(city.getHeuristic() + city.getG())
+
 
 def insert_into_queue(queue, neighbor_node):
     if neighbor_node in queue:
@@ -117,17 +128,19 @@ def insert_into_queue(queue, neighbor_node):
             queue.append(neighbor_node)
             inserted = True
 
+
 def reconstruct_path(destination_node):
     current_node = destination_node
     path = []
 
     while current_node is not None:
-        path.append(current_node.getCity())
+        path.append(current_node)
         current_node = current_node.getParent()
 
     path.reverse()
 
     return path
+
 
 if __name__ == "__main__":
     main()

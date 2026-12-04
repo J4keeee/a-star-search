@@ -29,9 +29,13 @@ class Node:
 
     def getConnectingRoad(self, otherNode):
         for road in self.getRoads():
-            for neighborRoad in otherNode.getRoads():
-                if road.getRoadName() == neighborRoad.getRoadName():
-                    return road
+
+            if otherNode is not None:
+                for neighborRoad in otherNode.getRoads():
+                    if road == neighborRoad:
+                        return road
+            else:
+                return None
 
     def calculateHeuristic(self, dest_lat, dest_long):
         latitude_distance = (dest_lat - self.getLattitude()) * math.pi / 180.0
