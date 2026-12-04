@@ -1,11 +1,10 @@
+import os
 import csv
-import heapq
+import math
 
 from edge import Edge
 from node import Node
 from graph import Graph
-import os
-import math
 
 def main():
     graph = Graph()
@@ -91,7 +90,6 @@ def a_star_search(graph, root, destination, criteria="time"):
 
     return path
 
-
 def populate_graph(graph:Graph, root: Node, destination: Node):
     for city in graph.getCities().values():
         if city != root:
@@ -101,7 +99,6 @@ def populate_graph(graph:Graph, root: Node, destination: Node):
 
         city.calculateHeuristic(destination.getLattitude(), destination.getLongitude())
         city.setF(city.getHeuristic() + city.getG())
-
 
 def insert_into_queue(queue, neighbor_node):
     if neighbor_node in queue:
@@ -120,7 +117,6 @@ def insert_into_queue(queue, neighbor_node):
             queue.append(neighbor_node)
             inserted = True
 
-
 def reconstruct_path(destination_node):
     current_node = destination_node
     path = []
@@ -132,9 +128,6 @@ def reconstruct_path(destination_node):
     path.reverse()
 
     return path
-
-
-
 
 if __name__ == "__main__":
     main()
