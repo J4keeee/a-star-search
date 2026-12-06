@@ -2,7 +2,7 @@
 A* Route Finder - a simple window for the A* search project.
 
 How to use:
-    1. Put this file in the same folder as driver.py, graph.py, node.py and edge.py
+    1. Put this file in the same folder as driver.py, graph.py, Node.py and Edge.py
        (the data folder with cities.csv and roads.csv should be there too).
     2. Run:  python ui.py
     3. Pick a start city and a destination, choose Time or Distance,
@@ -20,8 +20,8 @@ import tkinter as tk
 import tkinter.font as tkfont
 from tkinter import ttk, messagebox
 
-from node import Node
-from edge import Edge
+from Node import Node
+from Edge import Edge
 from graph import Graph
 from driver import a_star_search
 

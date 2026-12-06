@@ -1,8 +1,8 @@
 import csv
 import heapq
 
-from edge import Edge
-from node import Node
+from Edge import Edge
+from Node import Node
 from graph import Graph
 import os
 import math

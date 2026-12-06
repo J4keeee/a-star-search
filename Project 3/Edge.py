@@ -1,11 +1,9 @@
-from node import Node
+from Node import Node
 
 class Edge:
     """
-    Represent roads that connect cities, and use travel time and/or distance to calc a cost for A*
-    - Does an edge know it's parents?
-    - Map parents as tuple (x, y)
-    - or as __src, __dest
+    Represent roads that connect cities, and use travel time and/or distance to calc a cost for A*.
+
     """
     __road_name = None
     __src = None
@@ -13,7 +11,7 @@ class Edge:
     __distance = None
     __travel_time = None
 
-    def __init__(self, road_name, src, dest, distance, travel_time=None):
+    def __init__(self, road_name:str="", src:Node=None, dest:Node=None, distance:float=-1.0, travel_time:float=-1.0):
         self.setRoadName(road_name)
         self.setSource(src)
         self.setDestination(dest)

@@ -1,5 +1,5 @@
-from node import Node
-from edge import Edge
+from Node import Node
+from Edge import Edge
 
 class Graph:
     """
