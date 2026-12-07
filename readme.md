@@ -49,3 +49,5 @@
 - City Data - [North Dakota](https://www.southdakota-demographics.com/cities_by_population), [South Dakota](https://www.northdakota-demographicscom/cities_by_population)
 - Coordinates - [GPS Coordinates](https://www.gps-coordinates.net/)
 - Roads and Travel Times - [Google Maps](https://www.google.com/maps)
+- Haversine algorithm - [Haversine Formula](https://www.geeksforgeeks.org/dsa/haversine-formula-to-find-distance-between-two-points-on-a-sphere/)
+- Fixing Node/Edge circular import conflict - [How to fix](https://realpython.com/python-circular-imports/)

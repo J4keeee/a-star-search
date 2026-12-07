@@ -9,54 +9,72 @@ class Graph:
     Graph example
         nodes: 0, 1, 2, 3, 4
         edges: (0, 1) (2, 3) (4, 3) --- (src, dest) or even (src, dest, cost)
-
-    Eventually g, f, and h need to be somewhere for A*
     """
     __cities = None
     __roads = None
 
-    def __init__(self, cities={}, roads=[]):
+    def __init__(self, cities:list[Node]=None, roads:dict[str, Edge]=None) -> None:
+        if roads is None:
+            roads = []
+        if cities is None:
+            cities = {}
         self.setCities(cities)
         self.setRoads(roads)
 
     # HELPERS
-    def addCity(self, node):
+    def addCity(self, city: Node) -> Node:
+        """Add a city to the list of cities in the graph and return it.
+
+        Args:
+            city: The city/node to be added into the graph.
+
+        Returns:
+            The city/node which has been added to the graph.
+        """
         cities = self.getCities()
-        key = node.getCity()
+        key = city.getCity()
         if key not in cities:
-            cities[key] = node
+            cities[key] = city
         return cities[key]
 
-    def addRoad(self, edge):
-        src = self.addCity(edge.getSource())
-        dest = self.addCity(edge.getDestination())
-        edge.setSource(src)
-        edge.setDestination(dest)
-        self.getRoads().append(edge)
-        src.addRoad(edge)
-        dest.addRoad(edge)
-        return edge
+    def addRoad(self, road:Edge) -> Edge:
+        """Add a road/edge with a source and destination city/node to the graph, and return the added road.
 
-    def findCity(self, city):
+         Args:
+             road: The road/edge to be added into the graph.
+
+         Returns:
+             The road/edge which has been added to the graph.
+         """
+        src = self.addCity(road.getSource())
+        dest = self.addCity(road.getDestination())
+        road.setSource(src)
+        road.setDestination(dest)
+        self.getRoads().append(road)
+        src.addRoad(road)
+        dest.addRoad(road)
+        return road
+
+    def findCity(self, city:str) -> Node:
         return self.getCities().get(city)
 
-    def findNeighbors(self, node):
-        return [(road.findOtherEnd(node), road) for road in node.getRoads()]
+    def findNeighbors(self, city:Node) -> (Node, Edge):
+        return [(road.findOtherEnd(city), road) for road in city.getRoads()]
 
     # GETTERS AND SETTERS
-    def getCities(self):
+    def getCities(self) -> dict[str, Node]:
         return self.__cities
 
-    def getRoads(self):
+    def getRoads(self) -> list[Edge]:
         return self.__roads
 
-    def setCities(self, cities):
+    def setCities(self, cities:dict[str, Node] | None) -> None:
         self.__cities = cities
 
-    def setRoads(self, roads):
+    def setRoads(self, roads:list[Edge] | None) -> None:
         self.__roads = roads
 
-    def __str__(self):
+    def __str__(self) -> str:
         cities = self.getCities()
         roads = self.getRoads()
         output = f"Graph: {len(cities)} cities, {len(roads)} roads\n"
