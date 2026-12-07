@@ -1,9 +1,9 @@
 import csv
 import heapq
 
+from Graph import Graph
 from Edge import Edge
 from Node import Node
-from graph import Graph
 import os
 import math
 
@@ -64,6 +64,7 @@ def main():
 
 
 def a_star_search(graph, root, destination, criteria="time"):
+    """The A* search algorithm which finds the shortest path from the source to the destination"""
     root_node = graph.findCity(root)
     destination_node = graph.findCity(destination)
 

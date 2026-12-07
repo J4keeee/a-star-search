@@ -2,15 +2,15 @@
 A* Route Finder - a simple window for the A* search project.
 
 How to use:
-    1. Put this file in the same folder as driver.py, graph.py, Node.py and Edge.py
+    1. Put this file in the same folder as AStar.py, Graph.py, Node.py and Edge.py
        (the data folder with cities.csv and roads.csv should be there too).
     2. Run:  python ui.py
     3. Pick a start city and a destination, choose Time or Distance,
        then click "Find Path".
 
 This file does not change any of the project files. It loads the same CSV files
-that driver.py loads, using the same Node, Edge and Graph classes, and then calls
-a_star_search() from driver.py with the cities you picked.
+that AStar.py loads, using the same Node, Edge and Graph classes, and then calls
+a_star_search() from AStar.py with the cities you picked.
 """
 
 import csv
@@ -22,8 +22,8 @@ from tkinter import ttk, messagebox
 
 from Node import Node
 from Edge import Edge
-from graph import Graph
-from driver import a_star_search
+from Graph import Graph
+from AStar import a_star_search
 
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -196,7 +196,7 @@ class AStarApp(tk.Tk):
         start_box.bind("<<ComboboxSelected>>", self.clear_results)
         goal_box.bind("<<ComboboxSelected>>", self.clear_results)
 
-        # Start with the same search driver.py runs, if those cities are in the data.
+        # Start with the same search AStar.py runs, if those cities are in the data.
         if "Minot" in city_names:
             self.start_var.set("Minot")
         elif city_names:
@@ -549,7 +549,7 @@ def main():
             root.withdraw()
             messagebox.showerror("A* Route Finder", (
                 f"Couldn't find:\n{path}\n\n"
-                "Make sure ui.py is in the same folder as driver.py and the data folder."
+                "Make sure ui.py is in the same folder as AStar.py and the data folder."
             ))
             root.destroy()
             return
