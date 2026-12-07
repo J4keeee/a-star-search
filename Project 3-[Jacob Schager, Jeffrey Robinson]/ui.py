@@ -1,4 +1,9 @@
 """
+AI CODE
+Agent Name: Claude 
+Model Name: Sonnet 5.5
+Use: The entire interface/ui was written by AI as per the midterm project guidelines
+
 A* Route Finder - a simple window for the A* search project.
 
 How to use:
@@ -563,3 +568,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+"""
+End AI CODE
+"""
