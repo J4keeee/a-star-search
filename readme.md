@@ -38,13 +38,6 @@
 | 12  | Vermillion  |   11,878   | 42.780113, -96.932052  |
 | 274 |   Midland   |    135     | 44.070533, -101.154579 |
 
-### TODO
-- Implementing heuristic function
-- Implement a* star alogrithm
-    - Adding a populator, to populate h, f, and g with needed values
-- Mode to switch f value between distance and travel
-- Build the interface
-
 ### References
 - City Data - [North Dakota](https://www.southdakota-demographics.com/cities_by_population), [South Dakota](https://www.northdakota-demographicscom/cities_by_population)
 - Coordinates - [GPS Coordinates](https://www.gps-coordinates.net/)
