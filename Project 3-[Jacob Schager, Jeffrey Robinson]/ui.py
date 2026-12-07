@@ -68,7 +68,7 @@ STATE_LABEL_SPOTS = {
 
 def load_graph():
     """
-    Build a new Graph from the CSV files, the same way driver.main() does.
+    Build a new Graph from the CSV files, the same way AStar.main() does.
 
     a_star_search() saves g, f and parent values on the Node objects, so the UI
     builds a fresh graph before every search. That way one search can't affect
@@ -201,8 +201,8 @@ class AStarApp(tk.Tk):
             self.start_var.set("Minot")
         elif city_names:
             self.start_var.set(city_names[0])
-        if "Vermillion" in city_names:
-            self.goal_var.set("Vermillion")
+        if "Brookings" in city_names:
+            self.goal_var.set("Brookings")
         elif len(city_names) > 1:
             self.goal_var.set(city_names[-1])
 
@@ -304,18 +304,21 @@ class AStarApp(tk.Tk):
         self.show_route(path, criteria)
 
     def show_route(self, path, criteria):
-        nodes = [self.graph.findCity(name) for name in path]
+        # a_star_search() returns the path as Node objects. (If it gets changed
+        # back to returning city names, look those up so either way works.)
+        nodes = [self.graph.findCity(city) if isinstance(city, str) else city for city in path]
+        names = [node.getCity() for node in nodes]
 
         # Find the road used between each pair of cities on the path.
         steps = []
         for city_a, city_b in zip(nodes, nodes[1:]):
             steps.append((city_a, city_b, self.road_between(city_a, city_b, criteria)))
 
-        self.route_names = list(path)
+        self.route_names = names
         self.route_roads = [road for _, _, road in steps if road is not None]
 
         # Summary at the top
-        self.path_label.configure(text="Path:  " + "  →  ".join(path))
+        self.path_label.configure(text="Path:  " + "  →  ".join(names))
         if len(path) == 1:
             self.total_label.configure(text="The start and the destination are the same city.")
         else:
