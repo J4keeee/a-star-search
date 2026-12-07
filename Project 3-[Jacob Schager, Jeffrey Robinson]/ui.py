@@ -2,7 +2,7 @@
 AI CODE
 Agent Name: Claude 
 Model Name: Sonnet 5.5
-Use: The entire interface/ui was written by AI as per the midterm project guidelines
+Use: The entire interface/ui was written by AI as per the project 3 guidelines
 
 A* Route Finder - a simple window for the A* search project.
 
